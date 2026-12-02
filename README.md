@@ -99,9 +99,9 @@ working directory.
 
 ```bash
 cd sites/www
-npx wrangler d1 migrations list  rootsystem-forms --remote
+mise exec -- fnox run -- npx wrangler d1 migrations list  rootsystem-forms --remote
 npx wrangler d1 migrations apply rootsystem-forms --local
-npx wrangler d1 migrations apply rootsystem-forms --remote
+mise exec -- fnox run -- npx wrangler d1 migrations apply rootsystem-forms --remote
 ```
 
 `--remote` writes to production.
@@ -114,7 +114,7 @@ into `d1_migrations`. It is not a migration, it is idempotent, and a database
 that has never seen it needs it once before `migrations apply` is safe:
 
 ```bash
-npx wrangler d1 execute rootsystem-forms --remote --file=../../db/migrations-bootstrap.sql
+mise exec -- fnox run -- npx wrangler d1 execute rootsystem-forms --remote --file=../../db/migrations-bootstrap.sql
 ```
 
 A fresh local database needs the bootstrap too, or `migrations apply --local`
@@ -165,10 +165,14 @@ directory, so `wrangler` picks up the right `wrangler.jsonc`:
 
 ```bash
 cd sites/www
-mise exec -- sh -c 'printf "%s" "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY'
+mise exec -- fnox run -- sh -c 'printf "%s" "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY'
 ```
 
 Piping from `fnox` keeps the value off disk and out of shell history.
+
+Secrets are not in your shell or the mise environment. Any command that needs
+one, including every `--remote` wrangler call, runs under `fnox run --`, which
+resolves `fnox.toml` from 1Password for that one process.
 
 ## Deployment
 

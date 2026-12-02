@@ -12,17 +12,13 @@ wrangler = "latest"
 # from a fresh checkout rather than relying on a developer's global install.
 uv = "latest"
 
-# `_.fnox-env` below is provided by a plugin, and mise resolves plugin names
-# only against configs it can see. Declaring it here rather than relying on a
-# developer's global config is what makes the repository self-contained: CI
-# checks out this file and nothing else, and without this it fails at setup
-# with `Invalid version: fnox-env`.
-[plugins]
-fnox-env = "https://github.com/jdx/mise-env-fnox"
-
+# Secrets are NOT loaded into the mise environment. Commands that need them
+# run under `fnox run --`, which reads fnox.toml directly -- the same path CI
+# uses. Example: `mise exec -- fnox run -- npx wrangler d1 migrations list ...`
+# (The deprecated mise-env-fnox plugin and its `_.fnox-env` directive were
+# removed 2026-12-02; they put every secret into every shell and tool.)
 [env]
 _.file = ".env.local"
-_.fnox-env = { tools = true }
 
 [deps]
 yarn = { auto = true }

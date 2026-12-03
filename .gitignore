@@ -14,6 +14,10 @@ dist/
 # Dots
 .env
 .env.local
+# Local-only fnox override (e.g. gives the onepass provider a Keychain token so
+# local runs skip 1Password desktop auth). CI uses fnox.toml alone.
+fnox.local.toml
+.fnox.local.toml
 .ignore
 .mdx-data
 .next
